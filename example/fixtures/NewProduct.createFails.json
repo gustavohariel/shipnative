@@ -1,0 +1,5 @@
+{
+  "http": {
+    "POST /products": {"status": 500}
+  }
+}

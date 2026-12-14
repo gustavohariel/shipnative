@@ -1,0 +1,8 @@
+{
+  "http": {
+    "POST /session": {
+      "request": {"body": {"email": "ana@example.com", "password": "hunter2"}},
+      "status": 401
+    }
+  }
+}

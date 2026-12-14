@@ -1,0 +1,16 @@
+{
+  "http": {
+    "GET /products": {
+      "status": 200,
+      "body": [
+        {"id": "1", "name": "Oat milk", "stockCount": 2},
+        {"id": "2", "name": "Espresso beans", "stockCount": 14},
+        {"id": "3", "name": "Paper cups", "stockCount": 8}
+      ]
+    },
+    "PUT /products/1": {"status": 204},
+    "POST /products": {"status": 201},
+    "POST /session": {"status": 200, "body": {"token": "token-ana", "email": "ana@example.com"}}
+  },
+  "secrets": {"session.token": "token-ana", "session.email": "ana@example.com"}
+}

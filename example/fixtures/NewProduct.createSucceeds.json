@@ -1,0 +1,27 @@
+{
+  "http": {
+    "POST /products": {
+      "request": {"headers": {"Authorization": "Bearer token-ana"}, "body": {"name": "Chai syrup"}},
+      "status": 201
+    },
+    "GET /products": [
+      {
+        "status": 200,
+        "body": [
+          {"id": "1", "name": "Oat milk", "stockCount": 2},
+          {"id": "2", "name": "Espresso beans", "stockCount": 14},
+          {"id": "3", "name": "Paper cups", "stockCount": 8}
+        ]
+      },
+      {
+        "status": 200,
+        "body": [
+          {"id": "1", "name": "Oat milk", "stockCount": 2},
+          {"id": "2", "name": "Espresso beans", "stockCount": 14},
+          {"id": "3", "name": "Paper cups", "stockCount": 8},
+          {"id": "4", "name": "Chai syrup", "stockCount": 0}
+        ]
+      }
+    ]
+  }
+}

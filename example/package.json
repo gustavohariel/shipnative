@@ -1,0 +1,15 @@
+{
+  "name": "inventory-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:cli": "swift build --package-path ios --product InventoryCLI && android/gradlew -p android --quiet :cli:installDist",
+    "journeys": "bun run build:cli && PLATFORM=ios bun test ./journeys && PLATFORM=android bun test ./journeys",
+    "cli": "bun journeys/cli.ts",
+    "test:unit": "swift test --package-path ios && android/gradlew -p android --quiet :introspection:test :core:test",
+    "check:core": "bun scripts/check-core-imports.ts",
+    "build:ios": "cd ios/App && xcodegen generate --quiet && xcodebuild -project InventoryMobile.xcodeproj -scheme InventoryMobile -destination 'generic/platform=iOS Simulator' -derivedDataPath DerivedData -quiet build CODE_SIGN_IDENTITY=-",
+    "build:android": "android/gradlew -p android --quiet :app:assembleDebug",
+    "check": "bun run check:core && bun run test:unit && bun run journeys && bun run build:android && android/gradlew -p android --quiet --stop && bun run build:ios"
+  }
+}

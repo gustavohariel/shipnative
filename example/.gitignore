@@ -1,0 +1,10 @@
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj
+build/
+.gradle/
+.kotlin/
+local.properties
+node_modules/
+ios/App/Info.plist

@@ -1,0 +1,14 @@
+{
+  "http": {
+    "POST /session": {"status": 200, "body": {"token": "token-ana", "email": "ana@example.com"}},
+    "GET /products": {
+      "request": {"headers": {"Authorization": "Bearer token-ana"}},
+      "status": 200,
+      "body": [
+        {"id": "1", "name": "Oat milk", "stockCount": 2},
+        {"id": "2", "name": "Espresso beans", "stockCount": 14},
+        {"id": "3", "name": "Paper cups", "stockCount": 8}
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+# xcodegen generate  →  InventoryMobile.xcodeproj (not committed)
+name: InventoryMobile
+options:
+  bundleIdPrefix: dev.shipnative
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  Inventory:
+    path: ..
+targets:
+  InventoryMobile:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - path: ../../fixtures/Inventory.stockCount2.json
+        buildPhase: resources
+    dependencies:
+      - package: Inventory
+        product: InventoryCore
+      - package: Inventory
+        product: IntrospectionKit
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Inventory
+        UILaunchScreen: {}
+        CFBundleURLTypes:
+          - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
+            CFBundleURLSchemes: [inventory]
+        InventoryAPIBaseURL: $(INVENTORY_API_BASE_URL)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.shipnative.inventory
+        SWIFT_VERSION: "6.0"
+        # Empty: debug builds serve the bundled fixture until there is a backend.
+        INVENTORY_API_BASE_URL: ""
+      configs:
+        Release:
+          EXCLUDED_SOURCE_FILE_NAMES: Inventory.stockCount2.json
